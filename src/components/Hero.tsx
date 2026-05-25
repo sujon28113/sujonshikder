@@ -12,6 +12,7 @@ import {
   Download
 } from "lucide-react";
 import { CONTACT_INFO } from "../data";
+import { generateResumePDF } from "../utils/pdfGenerator";
 
 interface HeroProps {
   onScrollTo: (sectionId: string) => void;
@@ -127,7 +128,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
               <ArrowRight className="w-4 h-4 text-accent-gold" />
             </button>
             <button
-              onClick={() => window.print()}
+              onClick={generateResumePDF}
               className="flex items-center gap-2 border border-brand-800 text-brand-800 hover:bg-brand-50/50 hover:text-brand-900 font-sans text-xs tracking-widest uppercase font-bold py-3.5 px-6 rounded-sm transition-all duration-200 pointer-events-auto cursor-pointer"
             >
               Download CV
