@@ -170,25 +170,25 @@ function art(n) {
             (250 - h) +
             ')"><rect width="42" height="' +
             h +
-            '" fill="#fffdf7"/><path fill="#eab308" d="M0 0l14-9h42L42 0Z"/><path fill="#0f172a" d="M42 0l14-9v' +
+            '" fill="#fffefa"/><path fill="#edda86" d="M0 0l14-9h42L42 0Z"/><path fill="#303645" d="M42 0l14-9v' +
             h +
             'l-14 9Z"/></g>',
         )
         .join("") +
       '<path stroke-width="4" d="M56 157l89-69 75 23L322 29m-32 0h32v32"/>',
-    '<path d="M154 44h176v224H154z" fill="#eab308"/><path d="M130 28h180v221H130z" fill="#fffdf7"/><path d="M160 74h112m-112 30h112m-112 30h72m-72 30h50"/><circle cx="296" cy="203" r="57" fill="#eab308"/><path d="M267 201l20 21 39-42" stroke-width="7"/>',
-    '<rect x="56" y="36" width="348" height="226" rx="16" fill="#fffdf7"/><path d="M56 80h348M80 58h8m10 0h8m10 0h8M90 120h90m-90 35h66m-66 35h90"/><circle cx="296" cy="168" r="65" fill="#eab308"/><path d="M296 103v65l60 25" fill="#fffdf7"/>',
+    '<path d="M154 44h176v224H154z" fill="#edda86"/><path d="M130 28h180v221H130z" fill="#fffefa"/><path d="M160 74h112m-112 30h112m-112 30h72m-72 30h50"/><circle cx="296" cy="203" r="57" fill="#edda86"/><path d="M267 201l20 21 39-42" stroke-width="7"/>',
+    '<rect x="56" y="36" width="348" height="226" rx="16" fill="#fffefa"/><path d="M56 80h348M80 58h8m10 0h8m10 0h8M90 120h90m-90 35h66m-66 35h90"/><circle cx="296" cy="168" r="65" fill="#edda86"/><path d="M296 103v65l60 25" fill="#fffefa"/>',
     [0, 1, 2]
       .map(
         (i) =>
           '<g transform="translate(80 ' +
           (22 + 84 * i) +
-          ')"><path d="M0 24L44 0H300l-44 24Z" fill="#eab308"/><path d="M256 24L300 0v54l-44 24Z" fill="#0f172a"/><rect y="24" width="256" height="54" fill="#fffdf7"/><circle cx="28" cy="51" r="8" fill="#eab308"/><path d="M150 50h80"/></g>',
+          ')"><path d="M0 24L44 0H300l-44 24Z" fill="#edda86"/><path d="M256 24L300 0v54l-44 24Z" fill="#303645"/><rect y="24" width="256" height="54" fill="#fffefa"/><circle cx="28" cy="51" r="8" fill="#edda86"/><path d="M150 50h80"/></g>',
       )
       .join(""),
   ];
   return (
-    '<svg class="art" viewBox="0 0 460 300" fill="none" stroke="#0f172a" stroke-linejoin="round" stroke-width="2" aria-hidden="true">' +
+    '<svg class="art" viewBox="0 0 460 300" fill="none" stroke="#303645" stroke-linejoin="round" stroke-width="2" aria-hidden="true">' +
     shapes[n] +
     "</svg>"
   );
@@ -455,7 +455,7 @@ function graph(type) {
   let marks = "";
   if (type === 2 || type === 4) {
     marks =
-      '<path d="M0 64Q60 0 120 44T260 12" stroke="#eab308" stroke-width="4" fill="none"/><path d="M0 46Q70 78 135 28T260 42" stroke="#1e293b" stroke-width="2" fill="none"/><circle cx="120" cy="44" r="6" fill="#eab308"/><circle cx="254" cy="18" r="5" fill="#eab308"/>';
+      '<path d="M0 64Q60 0 120 44T260 12" stroke="#edda86" stroke-width="4" fill="none"/><path d="M0 46Q70 78 135 28T260 42" stroke="#454c58" stroke-width="2" fill="none"/><circle cx="120" cy="44" r="6" fill="#edda86"/><circle cx="254" cy="18" r="5" fill="#edda86"/>';
   } else {
     const total = type === 1 ? 3 : 25;
     for (let i = 0; i < total; i++) {
@@ -473,12 +473,12 @@ function graph(type) {
         h +
         '" fill="' +
         (type === 1
-          ? ["#0f172a", "#eab308", "#e7e5e4"][i]
+          ? ["#303645", "#edda86", "#ede9e0"][i]
           : type === 0 && i > 21
-            ? "#e7e5e4"
+            ? "#ede9e0"
             : i % 4 === 0
-              ? "#0f172a"
-              : "#eab308") +
+              ? "#303645"
+              : "#edda86") +
         '"/>';
     }
   }
