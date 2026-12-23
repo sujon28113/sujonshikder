@@ -643,10 +643,20 @@ async function copy(text) {
   } catch {
     const field = document.createElement("textarea");
     field.value = text;
-    document.body.append(field);
-    field.select();
-    const ok = document.execCommand("copy");
-    field.remove();
+    const active = document.activeElement;
+    field.style.cssText = "position:fixed;left:0;top:0;opacity:0;pointer-events:none";
+    field.readOnly = true;
+    (document.querySelector("dialog[open]") || document.body).append(field);
+    let ok = false;
+    try {
+      field.select();
+      ok = document.execCommand("copy");
+    } catch (_) {
+      // Some in-app browsers disable both clipboard APIs.
+    } finally {
+      field.remove();
+      active?.focus({ preventScroll: true });
+    }
     if (ok) toast("Copied!");
     else prompt("Copy this text", text);
   }
@@ -681,14 +691,17 @@ $("#copyMessage").onclick = () => {
 };
 const dial = $(".dial"),
   trigger = $(".dial button");
-function setDial(open) {
+function setDial(open, restoreFocus = false) {
+  if (restoreFocus && !open && dial.contains(document.activeElement))
+    trigger.focus({ preventScroll: true });
   trigger.setAttribute("aria-expanded", open);
   $(".dial div").inert = !open;
   dial.classList.toggle("open", open);
 }
 trigger.onclick = () => setDial(!dial.classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (!trigger.contains(e.target)) setDial(false);
+  if (!dial.contains(e.target)) setDial(false);
+  else if (e.target.closest(".dial a")) setDial(false, true);
   if (e.target.closest('a[href="#education"]')) {
     $("#education").click();
     e.preventDefault();
@@ -704,8 +717,19 @@ $("#menu").onclick = () => {
 };
 all("dialog").forEach((d) => {
   d.querySelector(".close").onclick = () => d.close();
-  d.onclick = (e) => {
-    if (e.target === d && !d.matches(":hover")) d.close();
+  function isBackdrop(event) {
+    if (event.target !== d) return false;
+    const box = d.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+  }
+  let pressedBackdrop = false;
+  d.onpointerdown = (event) => {
+    pressedBackdrop = isBackdrop(event);
+  };
+  d.onclick = (event) => {
+    if (pressedBackdrop && isBackdrop(event)) d.close();
+    pressedBackdrop = false;
   };
 });
 const commands = [
@@ -734,7 +758,10 @@ function chooseResult(index) {
   if (!items.length) return;
   selected = (index + items.length) % items.length;
   items.forEach((b, i) => b.classList.toggle("chosen", i === selected));
-  items[selected].scrollIntoView({ block: "nearest" });
+  const results = $("#results"), active = items[selected];
+  const clip = results.getBoundingClientRect(), item = active.getBoundingClientRect();
+  if (item.top < clip.top) results.scrollTop -= clip.top - item.top;
+  if (item.bottom > clip.bottom) results.scrollTop += item.bottom - clip.bottom;
 }
 query.oninput = () => {
   const results = $("#results");
@@ -773,7 +800,7 @@ $("#search").onclick = () => {
   query.focus();
 };
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") setDial(false);
+  if (e.key === "Escape" && dial.classList.contains("open")) setDial(false, true);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     palette.open ? palette.close() : $("#search").click();

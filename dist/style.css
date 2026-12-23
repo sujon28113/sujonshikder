@@ -241,6 +241,7 @@ figure {
 figure img {
   display: block;
   width: 100%;
+  height: auto;
   border: 1px solid var(--yellow);
   border-radius: 32px;
 }
@@ -1463,3 +1464,7 @@ footer .meta { color:#535142; border-bottom-color:#e9e0b5; }
 footer h3 { color:#515044; }
 footer a:hover { color:#525032; }
 footer .wordmark { background-image:linear-gradient(175deg,#7b7243af,#c3b66771 95%); }
+
+/* Compact wordmark; retain breathing room for the mobile CV and menu controls. */
+.logo { font-size:30px; letter-spacing:-.075em; padding-block:4px; }
+@media (max-width:650px) { .logo { font-size:24px; } }
