@@ -13,12 +13,12 @@ const localTime = new Intl.DateTimeFormat("en-US", {
   hour12: true,
 });
 function tick() {
-  $("#clock").textContent = localTime.format(new Date());
+  all("time").forEach((t) => (t.textContent = localTime.format(new Date())));
   $("#year").textContent = new Date().getFullYear();
 }
 tick();
 setInterval(tick, 1000);
-const arrow = $(".snapshots svg:last-child").outerHTML;
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>';
 const projects = [
   [
     "Grameenphone Ltd. Financial & Market Analysis",
@@ -170,25 +170,25 @@ function art(n) {
             (250 - h) +
             ')"><rect width="42" height="' +
             h +
-            '" fill="#fffdf7"/><path fill="#eab308" d="M0 0l14-9h42L42 0Z"/><path fill="#111827" d="M42 0l14-9v' +
+            '" fill="#fffefa"/><path fill="#edda86" d="M0 0l14-9h42L42 0Z"/><path fill="#303645" d="M42 0l14-9v' +
             h +
             'l-14 9Z"/></g>',
         )
         .join("") +
       '<path stroke-width="4" d="M56 157l89-69 75 23L322 29m-32 0h32v32"/>',
-    '<path d="M154 44h176v224H154z" fill="#eab308"/><path d="M130 28h180v221H130z" fill="#fffdf7"/><path d="M160 74h112m-112 30h112m-112 30h72m-72 30h50"/><circle cx="296" cy="203" r="57" fill="#facc15"/><path d="M267 201l20 21 39-42" stroke-width="7"/>',
-    '<rect x="56" y="36" width="348" height="226" rx="16" fill="#fffdf7"/><path d="M56 80h348M80 58h8m10 0h8m10 0h8M90 120h90m-90 35h66m-66 35h90"/><circle cx="296" cy="168" r="65" fill="#eab308"/><path d="M296 103v65l60 25" fill="#fffdf7"/>',
+    '<path d="M154 44h176v224H154z" fill="#edda86"/><path d="M130 28h180v221H130z" fill="#fffefa"/><path d="M160 74h112m-112 30h112m-112 30h72m-72 30h50"/><circle cx="296" cy="203" r="57" fill="#edda86"/><path d="M267 201l20 21 39-42" stroke-width="7"/>',
+    '<rect x="56" y="36" width="348" height="226" rx="16" fill="#fffefa"/><path d="M56 80h348M80 58h8m10 0h8m10 0h8M90 120h90m-90 35h66m-66 35h90"/><circle cx="296" cy="168" r="65" fill="#edda86"/><path d="M296 103v65l60 25" fill="#fffefa"/>',
     [0, 1, 2]
       .map(
         (i) =>
           '<g transform="translate(80 ' +
           (22 + 84 * i) +
-          ')"><path d="M0 24L44 0H300l-44 24Z" fill="#eab308"/><path d="M256 24L300 0v54l-44 24Z" fill="#111827"/><rect y="24" width="256" height="54" fill="#fffdf7"/><circle cx="28" cy="51" r="8" fill="#eab308"/><path d="M150 50h80"/></g>',
+          ')"><path d="M0 24L44 0H300l-44 24Z" fill="#edda86"/><path d="M256 24L300 0v54l-44 24Z" fill="#303645"/><rect y="24" width="256" height="54" fill="#fffefa"/><circle cx="28" cy="51" r="8" fill="#edda86"/><path d="M150 50h80"/></g>',
       )
       .join(""),
   ];
   return (
-    '<svg class="art" viewBox="0 0 460 300" fill="none" stroke="#111827" stroke-linejoin="round" stroke-width="2" aria-hidden="true">' +
+    '<svg class="art" viewBox="0 0 460 300" fill="none" stroke="#303645" stroke-linejoin="round" stroke-width="2" aria-hidden="true">' +
     shapes[n] +
     "</svg>"
   );
@@ -227,321 +227,516 @@ function showProject(i) {
   sheet.showModal();
   sheet.scrollTop = 0;
 }
-const track = $(".track"),
-  dots = $(".dots"),
-  view = $(".viewport");
-let index = 0,
-  drag = null,
-  prevent = false;
-projects.forEach(([title, kind, description], i) => {
-  const slide = document.createElement("button");
-  slide.className = "slide";
-  slide.innerHTML =
-    "<span><small>" +
-    kind +
-    " project / " +
-    two(i + 1) +
-    "</small><strong>" +
-    title +
-    "</strong>" +
-    description +
-    '<span class="btn dark more">View project ' +
-    arrow +
-    "</span></span>" +
-    art(i);
-  slide.onclick = () => {
-    if (!prevent) showProject(i);
-  };
-  track.append(slide);
-  const dot = document.createElement("button");
-  dot.ariaLabel = "Show project " + (i + 1);
-  dot.onclick = () => go(i);
-  dots.append(dot);
-});
-dots.append(document.createElement("i"));
-function go(i) {
-  index = (i + projects.length) % projects.length;
-  track.style.transform = "translate3d(-" + index * 100 + "%,0,0)";
-  $("#count").textContent = two(index + 1) + " / " + two(projects.length);
-  $(".dots i").style.transform = "translateX(" + index * 48 + "px)";
-  all(".slide").forEach((e, j) => {
-    e.inert = j !== index;
-    dots.children[j].setAttribute("aria-pressed", j === index);
-  });
-}
-go(0);
-$(".previous").onclick = () => go(index - 1);
-$(".next").onclick = () => go(index + 1);
-$("#projects").onkeydown = (e) => {
-  if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-    e.preventDefault();
-    if (e.target.closest(".slide")) view.focus();
-    go(index + (e.key === "ArrowLeft" ? -1 : 1));
-  }
+
+const icons = {
+  "chart-no-axes-combined":
+    '<svg aria-hidden="true" \n  class="lucide lucide-chart-no-axes-combined"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 16v5" />\n  <path d="M16 14.639V21" />\n  <path d="M20 10.656V21" />\n  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />\n  <path d="M4 18.463V21" />\n  <path d="M8 14.656V21" />\n</svg>',
+  "shield-check":
+    '<svg aria-hidden="true" \n  class="lucide lucide-shield-check"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\n  <path d="m9 12 2 2 4-4" />\n</svg>',
+  server:
+    '<svg aria-hidden="true" \n  class="lucide lucide-server"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />\n  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />\n  <line x1="6" x2="6.01" y1="6" y2="6" />\n  <line x1="6" x2="6.01" y1="18" y2="18" />\n</svg>',
+  "panels-top-left":
+    '<svg aria-hidden="true" \n  class="lucide lucide-panels-top-left"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M9 21V9" />\n</svg>',
+  phone:
+    '<svg aria-hidden="true" \n  class="lucide lucide-phone"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />\n</svg>',
+  mail: '<svg aria-hidden="true" \n  class="lucide lucide-mail"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />\n  <rect x="2" y="4" width="20" height="16" rx="2" />\n</svg>',
+  landmark:
+    '<svg aria-hidden="true" \n  class="lucide lucide-landmark"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10 18v-7" />\n  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />\n  <path d="M14 18v-7" />\n  <path d="M18 18v-7" />\n  <path d="M3 22h18" />\n  <path d="M6 18v-7" />\n</svg>',
+  "book-open":
+    '<svg aria-hidden="true" \n  class="lucide lucide-book-open"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 5v16" />\n  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />\n</svg>',
+  "graduation-cap":
+    '<svg aria-hidden="true" \n  class="lucide lucide-graduation-cap"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />\n  <path d="M22 10v6" />\n  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />\n</svg>',
+  calculator:
+    '<svg aria-hidden="true" \n  class="lucide lucide-calculator"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="16" height="20" x="4" y="2" rx="2" />\n  <line x1="8" x2="16" y1="6" y2="6" />\n  <line x1="16" x2="16" y1="14" y2="18" />\n  <path d="M16 10h.01" />\n  <path d="M12 10h.01" />\n  <path d="M8 10h.01" />\n  <path d="M12 14h.01" />\n  <path d="M8 14h.01" />\n  <path d="M12 18h.01" />\n  <path d="M8 18h.01" />\n</svg>',
+  receipt:
+    '<svg aria-hidden="true" \n  class="lucide lucide-receipt"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 17V7" />\n  <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" />\n  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />\n</svg>',
+  "arrow-up-right":
+    '<svg aria-hidden="true" \n  class="lucide lucide-arrow-up-right"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M7 7h10v10" />\n  <path d="M7 17 17 7" />\n</svg>',
+  "map-pin":
+    '<svg aria-hidden="true" \n  class="lucide lucide-map-pin"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />\n  <circle cx="12" cy="10" r="3" />\n</svg>',
+  "briefcase-business":
+    '<svg aria-hidden="true" \n  class="lucide lucide-briefcase-business"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 12h.01" />\n  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />\n  <path d="M22 13a18.15 18.15 0 0 1-20 0" />\n  <rect width="20" height="14" x="2" y="6" rx="2" />\n</svg>',
+  "message-circle":
+    '<svg aria-hidden="true" \n  class="lucide lucide-message-circle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />\n</svg>',
+  download:
+    '<svg aria-hidden="true" \n  class="lucide lucide-download"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 15V3" />\n  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />\n  <path d="m7 10 5 5 5-5" />\n</svg>',
+  "file-text":
+    '<svg aria-hidden="true" \n  class="lucide lucide-file-text"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />\n  <path d="M14 2v5a1 1 0 0 0 1 1h5" />\n  <path d="M10 9H8" />\n  <path d="M16 13H8" />\n  <path d="M16 17H8" />\n</svg>',
+  menu: '<svg aria-hidden="true" \n  class="lucide lucide-menu"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M4 5h16" />\n  <path d="M4 12h16" />\n  <path d="M4 19h16" />\n</svg>',
+  x: '<svg aria-hidden="true" \n  class="lucide lucide-x"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />\n</svg>',
+  clock:
+    '<svg aria-hidden="true" \n  class="lucide lucide-clock"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="12" r="10" />\n  <path d="M12 6v6l4 2" />\n</svg>',
+  "arrow-right":
+    '<svg aria-hidden="true" \n  class="lucide lucide-arrow-right"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M5 12h14" />\n  <path d="m12 5 7 7-7 7" />\n</svg>',
+  copy: '<svg aria-hidden="true" \n  class="lucide lucide-copy"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />\n</svg>',
+  search:
+    '<svg aria-hidden="true" \n  class="lucide lucide-search"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m21 21-4.34-4.34" />\n  <circle cx="11" cy="11" r="8" />\n</svg>',
+  "code-xml":
+    '<svg aria-hidden="true" \n  class="lucide lucide-code-xml"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m18 16 4-4-4-4" />\n  <path d="m6 8-4 4 4 4" />\n  <path d="m14.5 4-5 16" />\n</svg>',
 };
-track.onpointerdown = (e) => {
-  if (e.button || !e.isPrimary) return;
-  drag = e.clientX;
-  prevent = false;
-};
-track.onpointermove = (e) => {
-  if (drag === null) return;
-  let dx = e.clientX - drag;
-  if (Math.abs(dx) < 6 && !prevent) return;
-  prevent = true;
-  track.setPointerCapture(e.pointerId);
-  track.style.transition = "none";
-  if ((!index && dx > 0) || (index === 3 && dx < 0)) dx *= 0.18;
-  track.style.transform =
-    "translate3d(calc(-" + index * 100 + "% + " + dx + "px),0,0)";
-};
-track.onpointercancel = track.onpointerup = (e) => {
-  if (drag === null) return;
-  const dx = e.clientX - drag;
-  drag = null;
-  track.style.transition = "";
-  go(
-    e.type === "pointerup" && Math.abs(dx) > 40
-      ? Math.max(0, Math.min(3, index - Math.sign(dx)))
-      : index,
-  );
-  setTimeout(() => (prevent = false), 0);
-};
-function mark(row, el) {
-  const i =
-    row.querySelector("i") || row.appendChild(document.createElement("i"));
-  for (const b of row.querySelectorAll("button,a"))
-    b.setAttribute(
-      b.tagName === "A" ? "aria-current" : "aria-pressed",
-      b === el ? "true" : "false",
-    );
-  i.style.transform =
-    "translate3d(" +
-    el.offsetLeft +
-    "px," +
-    el.offsetTop +
-    "px,0) scale(" +
-    el.offsetWidth / 100 +
-    "," +
-    el.offsetHeight / 40 +
-    ")";
+const ribbon = [
+  "University of Dhaka",
+  "ICAB",
+  "Brain Station 23 PLC",
+  "Hasan Mohin CA",
+  "UDAF",
+  "Accounting Bulletin",
+  "Income Tax Act 2023",
+  "VAT & SD Act 2012",
+  "Odoo ERP",
+  "Power BI",
+  "Excel",
+  "Python",
+];
+const group = ribbon
+  .map(
+    (name, i) =>
+      "<span>" +
+      icons[
+        [
+          "graduation-cap",
+          "landmark",
+          "briefcase-business",
+          "shield-check",
+          "book-open",
+          "file-text",
+          "receipt",
+          "calculator",
+          "server",
+          "chart-no-axes-combined",
+          "panels-top-left",
+          "code-xml",
+        ][i]
+      ] +
+      name +
+      "</span>",
+  )
+  .join("");
+$("#ribbon").innerHTML =
+  "<div>" + group + '</div><div aria-hidden="true">' + group + "</div>";
+let statusIndex = 0;
+const statuses = all("figcaption div");
+setInterval(() => {
+  if (reduce() || document.hidden || $("figcaption").matches(":hover")) return;
+  statuses[statusIndex].hidden = true;
+  statusIndex = (statusIndex + 1) % statuses.length;
+  statuses[statusIndex].hidden = false;
+}, 3500);
+function toggleMotion() {
+  root.classList.toggle("reduced");
+  $("#pause").classList.toggle("paused", reduce());
+  $("#pause").ariaLabel = reduce()
+    ? "Resume automatic motion"
+    : "Pause automatic motion";
+  update();
 }
-function tabs(selector, labels, render) {
-  const row = $(selector);
-  if (labels)
-    row.innerHTML = labels.map((v) => "<button>" + v + "</button>").join("");
-  row.querySelectorAll("button").forEach(
-    (b, j) =>
-      (b.onclick = () => {
-        mark(row, b);
-        render(j, b.textContent);
-      }),
-  );
-  row.firstElementChild.click();
-}
-function boxes(list, target) {
-  $(target).innerHTML = list
-    .map(
-      ([label, title, desc]) =>
-        '<article class="box"><small>' +
-        label +
-        "</small><h3>" +
-        title +
-        "</h3><p>" +
-        desc +
-        "</p></article>",
-    )
-    .join("");
-  animateBoxes(target);
-}
-function animateBoxes(target) {
-  if (!reduce())
-    $(target)
-      .querySelectorAll(".box")
-      .forEach((el, i) =>
-        el.animate(
-          [
-            { opacity: 0.3, transform: "translateY(14px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          {
-            duration: 390,
-            delay: 35 * i,
-            easing: "cubic-bezier(.22,1,.36,1)",
-            fill: "backwards",
-          },
-        ),
-      );
-}
-tabs(
-  "#skillTabs",
+$("#pause").onclick = toggleMotion;
+const specs = [
   [
-    "All",
-    "Accounting & Audit",
-    "Tax & Compliance",
-    "Analytics & Code",
-    "ERP & Web",
+    "Grameenphone Ltd.",
+    "chart-no-axes-combined",
+    ["DSE", "Capital Structure", "Dividend Yield", "Financial Analysis"],
+    ["Financial Ratios", "Market Share"],
   ],
-  (i, label) =>
-    boxes(
-      skills.filter((s) => !i || s[0] === label),
-      "#tools",
-    ),
-);
-boxes(honors, "#honors");
-tabs(
-  "#projectTabs",
-  ["All", "Academic", "Personal", "Technical"],
-  (i, label) => {
-    $("#cards").innerHTML = "";
-    projects.forEach(([title, kind], j) => {
-      if (i && label !== kind) return;
-      const b = document.createElement("button");
-      b.className = "box";
-      b.innerHTML =
-        "<small>" +
-        two(j + 1) +
-        " / " +
-        kind +
-        "</small><strong>" +
-        title +
-        "</strong>" +
-        arrow;
-      b.onclick = () => showProject(j);
-      $("#cards").append(b);
-    });
-    animateBoxes("#cards");
+  [
+    "Tax Compliance & ERP Controls",
+    "shield-check",
+    ["TDS & VDS", "Odoo ERP", "Income Tax Act 2023", "VAT & SD Act 2012"],
+    ["ERP Checkpoints", "Tax Records"],
+  ],
+  [
+    "Interactive Portfolio & Web",
+    "panels-top-left",
+    ["HTML / Tailwind", "JavaScript", "Data Dashboards"],
+    ["Responsive UI", "Analytics"],
+  ],
+  [
+    "SujonHost / HomeDroid",
+    "server",
+    ["Caddy", "Cloudflare Tunnel", "Tailscale", "Jellyfin"],
+    ["Self-Hosted", "Private Services"],
+  ],
+];
+const tags = (items) =>
+  '<span class="tags">' +
+  items.map((v, i) => '<span style="--i:' + i + '">' + v + "</span>").join("") +
+  "</span>";
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("seen");
+      observer.unobserve(target);
+
+    }
   },
+  { threshold: 0.12 },
 );
-tabs("#career", null, (i) => {
-  $(".timeline").innerHTML = career[i]
-    .map(
-      ([year, place, role, desc], j) =>
-        '<article class="box"><button aria-expanded="false" aria-controls="role' +
-        j +
-        '"><span><small>' +
-        year +
-        "</small><br><strong>" +
-        place +
-        "</strong><br>" +
-        role +
-        '</span><svg aria-hidden="true" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></button><p hidden id="role' +
-        j +
-        '">' +
-        desc +
-        "</p></article>",
-    )
-    .join("");
-  all(".timeline button").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const p = b.nextElementSibling;
-        p.hidden = !p.hidden;
-        b.setAttribute("aria-expanded", !p.hidden);
-        p.classList.toggle("reveal", !p.hidden);
-      }),
-  );
-  animateBoxes(".timeline");
+function choose(row, b) {
+  for (const item of row.children)
+    item.setAttribute("aria-pressed", item === b);
+}
+let panels = [];
+function renderProjects(filter) {
+  const container = $("#cards");
+  container.replaceChildren();
+  specs.forEach(([title, icon, labels, badges], i) => {
+    const [, kind, summary] = projects[i];
+    if (filter !== "All" && filter !== kind) return;
+    const panel = document.createElement("article");
+    panel.style.setProperty("--n", container.childElementCount);
+    panel.style.setProperty("z-index", container.childElementCount + 1);
+    panel.innerHTML = `<button class="project"><span class="strip">${icons[icon]} <b>${two(i + 1)}</b> ${title}</span>
+ <span class="body"><span class="copy"><span class="summary">${summary
+   .split(" ")
+   .map((word, j) => '<span style="--i:' + j + '">' + word + "</span>")
+   .join(" ")}</span>
+ ${tags(labels)}<span class="btn navy">Inspect details ${icons["arrow-up-right"]}</span></span>
+ <span class="dashboard"><span class="window"><span class="toolbar">● ● ●　 ${kind}</span>${art(i)}</span>
+ <span class="badge">${icons[icon]}${badges[0]}</span><span class="badge">${icons["shield-check"]}${badges[1]}</span></span></span></button>`;
+    panel.firstElementChild.onclick = () => showProject(i);
+    container.append(panel);
+    observer.observe(panel);
+  });
+  panels = all("#cards article");
+  container.classList.toggle("deck", panels.length > 1);
+}
+for (const name of ["All", "Academic", "Personal", "Technical"]) {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => {
+    choose($("#projectTabs"), b);
+    renderProjects(name);
+    requestAnimationFrame(update);
+  };
+  $("#projectTabs").append(b);
+}
+const hubs = [
+  ["University of Dhaka", "BBA in Accounting · 28th Batch"],
+  ["ICAB (CA)", "Professional Level · Certificate Level completed"],
+  ["Brain Station 23 PLC", "Accounts & Finance Intern · October 2026"],
+  ["Hasan Mohin CA", "Audit training · May 2026"],
+  ["Powerpreneur 3.0 / DUEDC", "Finalist · September 2026"],
+];
+let hubIndex = 0;
+function selectHub(i) {
+  if (hubIndex === i && $("#place").childElementCount) return;
+  hubIndex = i;
+  $("#pin").setAttribute("aria-label", hubs[i][0] + ". Explore the next Dhaka hub");
+  choose($("#hubs"), $("#hubs").children[i]);
+  choose($("#mapDock"), $("#mapDock").children[i]);
+  $("#place").innerHTML =
+    "<div><small>Dhaka · " +
+    two(i + 1) +
+    " / 05</small><h3>" +
+    hubs[i][0] +
+    "</h3>" +
+    hubs[i][1] +
+    "</div>";
+}
+hubs.forEach(([name], i) => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onpointerenter = (e) => {
+    if (e.pointerType === "mouse") selectHub(i);
+  };
+  b.onclick = b.onfocus = () => selectHub(i);
+  $("#hubs").append(b);
+  const dock = document.createElement("button");
+  dock.textContent = two(i + 1);
+  dock.setAttribute("aria-label", name);
+  dock.onclick = dock.onfocus = () => selectHub(i);
+  dock.onpointerenter = b.onpointerenter;
+  $("#mapDock").append(dock);
 });
-const links = all("#nav a");
-function active() {
-  let a =
-    links
-      .filter(
-        (l) =>
-          $(l.hash).getBoundingClientRect().top <=
-          Math.max(155, innerHeight * 0.26),
-      )
-      .pop() || links[0];
-  if (scrollY + innerHeight >= document.body.scrollHeight - 2) a = links.at(-1);
-  if (a.ariaCurrent !== "true") mark($("#nav"), a);
-}
-function resize() {
-  all(".tabs").forEach((t) =>
-    mark(
-      t,
-      t.querySelector("[aria-pressed=true],[aria-current=true]") ||
-        t.firstElementChild,
-    ),
+selectHub(0);
+$("#pin").onclick = () => selectHub((hubIndex + 1) % hubs.length);
+function graph(type) {
+  let marks = "";
+  if (type === 2 || type === 4) {
+    marks =
+      '<path d="M0 64Q60 0 120 44T260 12" stroke="#edda86" stroke-width="4" fill="none"/><path d="M0 46Q70 78 135 28T260 42" stroke="#454c58" stroke-width="2" fill="none"/><circle cx="120" cy="44" r="6" fill="#edda86"/><circle cx="254" cy="18" r="5" fill="#edda86"/>';
+  } else {
+    const total = type === 1 ? 3 : 25;
+    for (let i = 0; i < total; i++) {
+      const h = type === 3 ? 12 + i * 2.4 : type === 1 ? 10 : 38;
+      marks +=
+        '<rect style="--i:' +
+        i +
+        '" rx="4" x="' +
+        (i * 260) / total +
+        '" y="' +
+        (74 - h) +
+        '" width="' +
+        (260 / total - 3) +
+        '" height="' +
+        h +
+        '" fill="' +
+        (type === 1
+          ? ["#303645", "#edda86", "#ede9e0"][i]
+          : type === 0 && i > 21
+            ? "#ede9e0"
+            : i % 4 === 0
+              ? "#303645"
+              : "#edda86") +
+        '"/>';
+    }
+  }
+  return (
+    '<svg aria-hidden="true" class="chart" viewBox="0 0 260 80">' +
+    marks +
+    "</svg>"
   );
-  active();
 }
-addEventListener("scroll", active, { passive: true });
-addEventListener("resize", resize);
-document.fonts.ready.then(resize);
-resize();
-function education() {
-  $("#education").click();
-  $("#experience").scrollIntoView();
-}
-all('a[href="#education"]').forEach(
-  (a) =>
-    (a.onclick = (e) => {
-      e.preventDefault();
-      education();
+const metrics = [
+  [
+    '<span data-value="3.63">3.63</span> <small>/ 4.00</small>',
+    "University of Dhaka · BBA in Accounting",
+    "Accounting & Information Systems · Final semester",
+  ],
+  [
+    '<span data-value="2027">2027</span>',
+    "ICAB · CA Professional Level",
+    "Expected completion · Certificate Level completed",
+  ],
+  [
+    "Tax & ERP",
+    "TDS, VDS and Odoo ERP",
+    "Income Tax Act 2023 and VAT & SD Act 2012",
+  ],
+  [
+    "Analytics Stack",
+    "Excel, Power BI and Python",
+    "XLOOKUP, PivotTables, Pandas, NumPy and Seaborn",
+  ],
+];
+$("#metrics").innerHTML = metrics
+  .map(
+    ([title, label, text], i) =>
+      `<article class="glass metric"><span class="water" aria-hidden="true">${two(i + 1)}</span><h3>${title}</h3><b>${label}</b><p>${text}</p>${graph(i)}</article>`,
+  )
+  .join("");
+all("#career button").forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      choose($("#career"), b);
+      $("#roles").innerHTML = career[i]
+        .map(
+          ([date, name, title, scope], j) =>
+            `<article class="glass role"><small>${date}</small><h3>${name}</h3><b>${title}</b><p>${scope}</p>${tags(i ? (j ? ["ICAB", "CA"] : ["BBA", "Accounting"]) : j ? ["Audit", "Case analysis"] : ["Excel", "Odoo ERP"])}${graph(4)}</article>`,
+        )
+        .join("");
+      all("#roles article").forEach((e) => observer.observe(e));
     }),
 );
-if (location.hash === "#education") education();
-$("#menu").onclick = () => {
-  detail.innerHTML =
-    '<h2 id="sheetTitle">Menu</h2>' +
-    links
-      .map((l) => '<a href="' + l.hash + '">' + l.textContent + arrow + "</a>")
-      .join("");
-  all("#detail a").forEach((l) => (l.onclick = () => sheet.close()));
-  sheet.showModal();
-  sheet.scrollTop = 0;
+$("#career button").click();
+$("#tools").innerHTML = [
+  ["Financial Reporting", "calculator", 0],
+  ["Audit & Controls", "shield-check", 1],
+  ["Tax & Compliance", "receipt", 2],
+  ["Web & Self-Hosting", "server", 6],
+]
+  .map(
+    ([name, icon, i]) =>
+      `<article class="glass capability"><div>${icons[icon]}</div><h3>${name}</h3><p>${skills[i][2]}</p></article>`,
+  )
+  .join("");
+$("#tools").insertAdjacentHTML(
+  "afterend",
+  '<details class="supplement"><summary>Analytics, software & teamwork</summary>' +
+    [3, 4, 5, 7, 8]
+      .map((i) => "<h3>" + skills[i][1] + "</h3><p>" + skills[i][2] + "</p>")
+      .join("") +
+    "</details>",
+);
+const orgs = [
+  "UDAF · 2025–26",
+  "Accounting Bulletin · 2025–26",
+  "DUEDC · Sep 2026",
+  "ICAB & DU · Jul 2025",
+  "UDAF · Jan 2025",
+];
+$("#honors").innerHTML = honors
+  .map(
+    ([org, title, desc], i) =>
+      `<article class="glass"><small>${orgs[i]}</small><h3>${i >= 3 ? "Co-organizer · " : ""}${title}</h3><p>${i === 0 ? org + ". " : ""}${desc}</p></article>`,
+  )
+  .join("");
+all(".steps,.glass,.bands section > h2,#leadership > h2,#contact > *,footer .columns,footer .wordmark").forEach((e) => observer.observe(e));
+$("#profile").onpointermove = (e) => {
+  const card = e.target.closest(".glass");
+  if (!card || reduce()) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty("--mx", e.clientX - box.left + "px");
+  card.style.setProperty("--my", e.clientY - box.top + "px");
 };
-function dismiss(d) {
-  if (reduce()) return d.close();
-  d.animate(
-    [
-      { transform: "none", opacity: 1 },
-      {
-        transform: d === sheet ? "translateX(100%)" : "translateY(15px)",
-        opacity: 0,
-      },
-    ],
-    { duration: 235, easing: "ease-in" },
-  ).finished.then(() => d.close());
+const links = all("#nav a"),
+  chapters = all("#index a");
+function highlight(list, threshold) {
+  const current =
+    list
+      .filter((a) => $(a.hash).getBoundingClientRect().top <= threshold)
+      .pop() || list[0];
+  for (const a of list)
+    if (a.ariaCurrent !== (a === current ? "location" : "false"))
+      a.ariaCurrent = a === current ? "location" : "false";
 }
-all("dialog").forEach((d) => {
-  d.querySelector(".close").onclick = () => dismiss(d);
-  d.oncancel = (e) => {
-    e.preventDefault();
-    dismiss(d);
-  };
-  d.onclick = (e) => {
-    if (e.target === d && !d.matches(":hover")) dismiss(d);
-  };
-});
-let timer;
-function toast(msg) {
-  clearTimeout(timer);
-  $("#toast").textContent = msg;
-  timer = setTimeout(() => ($("#toast").textContent = ""), 2300);
+let pending = false;
+const clamp = (n) => Math.max(0, Math.min(1, n));
+function update() {
+  pending = false;
+  const vh = innerHeight;
+  const desktopScene = matchMedia("(min-width: 960px) and (min-height: 560px)").matches && !reduce();
+  const deck = desktopScene && panels.length > 1;
+  const positions = panels.map((panel) => panel.getBoundingClientRect().top);
+  const profile = $("#profile").getBoundingClientRect();
+  const dhaka = $("#dhaka"), mapStage = $(".dhaka-stage");
+  const mapBounds = dhaka.getBoundingClientRect();
+  const scrollRoom = mapBounds.height - mapStage.clientHeight;
+  const mapProgress = desktopScene ? clamp((86 - mapBounds.top) / Math.max(1, scrollRoom * 0.8)) : 0;
+  const e = mapProgress * mapProgress * (3 - 2 * mapProgress);
+  dhaka.style.setProperty("--expand", e);
+  const dock = $("#mapDock");
+  const showDock = desktopScene && (e > 0.66 || dock.contains(document.activeElement));
+  if (dock.hidden === showDock) dock.hidden = !showDock;
+  const map = $(".map");
+  const mapCenter = map.offsetLeft + map.offsetWidth / 2;
+  dhaka.style.setProperty("--map-x", ((mapStage.clientWidth / 2 - mapCenter) * e).toFixed(2) + "px");
+  dhaka.style.setProperty("--map-y", (e * -12).toFixed(1) + "px");
+  dhaka.style.setProperty("--copy-x", (-e * mapStage.clientWidth * 0.64).toFixed(1) + "px");
+  root.classList.toggle("scrolled", scrollY > 24);
+  highlight(links, Math.max(125, vh * 0.25));
+  highlight(chapters, vh * 0.4);
+  $(".progress i").style.transform = "scaleX(" + clamp(
+    (vh * 0.4 - profile.top) / Math.max(1, profile.height - vh * 0.66)
+  ) + ")";
+  panels.forEach((panel, i) => {
+    const next = panels[i + 1], card = panel.firstElementChild;
+    const nextTop = next ? parseFloat(getComputedStyle(next).top) : 0;
+    const amount = deck && next ? clamp((positions[i] + panel.offsetHeight - positions[i + 1]) /
+      Math.max(1, positions[i] + panel.offsetHeight - nextTop)) : 0;
+    card.style.setProperty("--stack-scale", (1 - 0.055 * amount).toFixed(4));
+    card.style.setProperty("--content-opacity", (1 - 0.22 * amount).toFixed(4));
+  });
 }
-async function copy() {
-  const email = $(".email").textContent.trim();
-  try {
-    await navigator.clipboard.writeText(email);
-    toast("Copied!");
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents($(".email"));
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    toast(
-      document.execCommand("copy")
-        ? "Copied!"
-        : "Select the email and copy it manually",
-    );
+function schedule() {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(update);
   }
 }
-$("#copy").onclick = copy;
+addEventListener("scroll", schedule, { passive: true });
+addEventListener("resize", schedule);
+matchMedia("(prefers-reduced-motion: reduce)").onchange = schedule;
+$("#projectTabs button").click();
+const email = "sujonshikder736@gmail.com";
+let timer;
+function toast(message) {
+  clearTimeout(timer);
+  $("#toast").textContent = message;
+  timer = setTimeout(() => ($("#toast").textContent = ""), 2200);
+}
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Copied!");
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = text;
+    const active = document.activeElement;
+    field.style.cssText = "position:fixed;left:0;top:0;opacity:0;pointer-events:none";
+    field.readOnly = true;
+    (document.querySelector("dialog[open]") || document.body).append(field);
+    let ok = false;
+    try {
+      field.select();
+      ok = document.execCommand("copy");
+    } catch (_) {
+      // Some in-app browsers disable both clipboard APIs.
+    } finally {
+      field.remove();
+      active?.focus({ preventScroll: true });
+    }
+    if (ok) toast("Copied!");
+    else prompt("Copy this text", text);
+  }
+}
+$("#copy").onclick = () => copy(email);
+const form = $("form");
+function draft() {
+  const { fullName, email, topic, message } = Object.fromEntries(
+    new FormData(form),
+  );
+  return { topic, body: message + "\n\n" + fullName + "\n" + email };
+}
+for (const input of form.querySelectorAll("input,textarea"))
+  input.oninput = () =>
+    input.setCustomValidity(input.value.trim() ? "" : "Please enter a value.");
+form.onsubmit = (e) => {
+  e.preventDefault();
+  const { topic, body } = draft();
+  location.href =
+    "mailto:" +
+    email +
+    "?subject=" +
+    encodeURIComponent(topic) +
+    "&body=" +
+    encodeURIComponent(body);
+};
+$("#copyMessage").onclick = () => {
+  if (form.reportValidity()) {
+    const { topic, body } = draft();
+    copy(topic + "\n\n" + body);
+  }
+};
+const dial = $(".dial"),
+  trigger = $(".dial button");
+function setDial(open, restoreFocus = false) {
+  if (restoreFocus && !open && dial.contains(document.activeElement))
+    trigger.focus({ preventScroll: true });
+  trigger.setAttribute("aria-expanded", open);
+  $(".dial div").inert = !open;
+  dial.classList.toggle("open", open);
+}
+trigger.onclick = () => setDial(!dial.classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!dial.contains(e.target)) setDial(false);
+  else if (e.target.closest(".dial a")) setDial(false, true);
+  if (e.target.closest('a[href="#education"]')) {
+    $("#education").click();
+    e.preventDefault();
+    $("#experience").scrollIntoView();
+  }
+  if (e.target.closest('a[href="#experience"]')) $("#career button").click();
+});
+$("#menu").onclick = () => {
+  detail.innerHTML =
+    '<h2 id="sheetTitle">Menu</h2>' + links.map((a) => a.outerHTML).join("");
+  all("#detail a").forEach((a) => (a.onclick = () => sheet.close()));
+  sheet.showModal();
+};
+all("dialog").forEach((d) => {
+  d.querySelector(".close").onclick = () => d.close();
+  function isBackdrop(event) {
+    if (event.target !== d) return false;
+    const box = d.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+  }
+  let pressedBackdrop = false;
+  d.onpointerdown = (event) => {
+    pressedBackdrop = isBackdrop(event);
+  };
+  d.onclick = (event) => {
+    if (pressedBackdrop && isBackdrop(event)) d.close();
+    pressedBackdrop = false;
+  };
+});
 const commands = [
-  ...links.map((l) => ["Go to " + l.textContent, () => l.click()]),
-  ["Go to Education", education],
+  ...links.map((a) => ["Go to " + a.textContent, () => a.click()]),
+  ["Go to experience", () => $("#index a:nth-child(2)").click()],
+  ["Go to education", () => $('a[href="#education"]').click()],
+  ["Dhaka map", () => $("#dhaka").scrollIntoView()],
   ...projects.map(([name], i) => ["Open " + name, () => showProject(i)]),
   ...all("#projectTabs button").map((b) => [
     "Filter projects · " + b.textContent,
@@ -550,49 +745,51 @@ const commands = [
       $("#projectTabs").scrollIntoView();
     },
   ]),
+  ["Copy email", () => copy(email)],
   ["Download CV", () => $("[download]").click()],
-  ["Copy email", copy],
   ["Open LinkedIn", () => $("#linkedin").click()],
-  ["Open PDF Suite", () => $("#contact a:last-child").click()],
-  [
-    "Toggle reduced motion",
-    () => {
-      root.classList.toggle("reduced");
-      toast(reduce() ? "Reduced motion on" : "Motion restored");
-    },
-  ],
+  ["PDF Suite", () => $("#pdf").click()],
+  ["Toggle reduced motion", toggleMotion],
 ];
-let pos, options;
 const query = $("#query");
-function select(i) {
-  pos = (i + options.length) % options.length;
-  all("#results button").forEach((b, j) => {
-    b.classList.toggle("chosen", pos === j);
-    if (pos === j) b.scrollIntoView({ block: "nearest" });
-  });
+let selected = 0;
+function chooseResult(index) {
+  const items = all("#results button");
+  if (!items.length) return;
+  selected = (index + items.length) % items.length;
+  items.forEach((b, i) => b.classList.toggle("chosen", i === selected));
+  const results = $("#results"), active = items[selected];
+  const clip = results.getBoundingClientRect(), item = active.getBoundingClientRect();
+  if (item.top < clip.top) results.scrollTop -= clip.top - item.top;
+  if (item.bottom > clip.bottom) results.scrollTop += item.bottom - clip.bottom;
 }
 query.oninput = () => {
-  options = commands.filter(([name]) =>
-    name.toLowerCase().includes(query.value.toLowerCase().trim()),
-  );
-  $("#results").innerHTML = options.length ? "" : "<p>No matching commands</p>";
-  options.forEach(([name, run]) => {
-    const b = document.createElement("button");
-    b.textContent = name;
-    b.onclick = () => {
-      palette.close();
-      run();
-    };
-    $("#results").append(b);
-  });
-  select(0);
+  const results = $("#results");
+  results.replaceChildren();
+  commands
+    .filter(([name]) =>
+      name.toLowerCase().includes(query.value.toLowerCase().trim()),
+    )
+    .forEach(([name, run]) => {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.onclick = () => {
+        palette.close();
+        run();
+      };
+      results.append(b);
+    });
+  if (!results.children.length) results.textContent = "No results";
+  chooseResult(0);
 };
 query.onkeydown = (e) => {
-  if (!options.length) return;
-  if (e.key === "Enter") { e.preventDefault(); $("#results .chosen").click(); }
-  if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+  if (e.key === "Enter") {
     e.preventDefault();
-    select(pos + (e.key === "ArrowUp" ? -1 : 1));
+    $("#results .chosen")?.click();
+  }
+  if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    chooseResult(selected + (e.key === "ArrowDown" ? 1 : -1));
   }
 };
 $("#search").onclick = () => {
@@ -603,44 +800,9 @@ $("#search").onclick = () => {
   query.focus();
 };
 addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && dial.classList.contains("open")) setDial(false, true);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     palette.open ? palette.close() : $("#search").click();
   }
-  if (e.key === "Tab" && $("dialog[open]")) {
-    const focusable = all("dialog[open] :is(button,a,input)"),
-      first = focusable[0],
-      last = focusable.at(-1);
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-});
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        target.style.setProperty(
-          "--delay",
-          (Array.from(target.parentElement.children).indexOf(target) % 3) *
-            0.055 +
-            "s",
-        );
-        target.classList.add("reveal");
-        observer.unobserve(target);
-      }),
-    { threshold: 0.04 },
-  );
-  all("main h2,.grid .box,.timeline article,.viewport,#contact").forEach((e) =>
-    observer.observe(e),
-  );
-}
-// A direct link to the internship must restore the correct tab.
-document.addEventListener("click", (e) => {
-  if (e.target.closest('a[href="#experience"]')) $("#career button").click();
 });

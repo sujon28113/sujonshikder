@@ -37,157 +37,58 @@
   <body>
     <a class="skip" href="#home">Skip to content</a>
     <header>
-      <div class="wrap bar">
-        <a href="#home" class="brand" aria-label="SS. Sujon home">
-          SS<span>.</span>
-        </a>
-        <nav aria-label="Main" class="tabs" id="nav">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="actions">
-          <button
-            class="btn"
-            id="search"
-            aria-label="Open command palette ⌘ K"
-            aria-keyshortcuts="Control+k Meta+k"
+      <a class="logo" href="#home" aria-label="Sujon home">Sujon</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home">Home</a><a href="#projects">Projects</a
+        ><a href="#profile">Profile</a><a href="#skills">Skills</a
+        ><a href="#leadership">Leadership</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="row">
+        <button id="search" aria-label="Search commands ⌘ K">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-search"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-search"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m21 21-4.34-4.34" />
-              <circle cx="11" cy="11" r="8" />
-            </svg>
-            <kbd>⌘ K</kbd>
-          </button>
-          <a class="btn dark" href="sujon shikder cv.pdf" download>
-            CV
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-download"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 15V3" />
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <path d="m7 10 5 5 5-5" />
-            </svg>
-          </a>
-          <button class="btn" id="menu" aria-label="Open menu">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-menu"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 5h16" />
-              <path d="M4 12h16" />
-              <path d="M4 19h16" />
-            </svg>
-          </button>
-        </div>
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+          ⌘ K</button
+        ><a class="btn navy" download href="sujon shikder cv.pdf">CV ↓</a
+        ><button id="menu" aria-label="Menu">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-menu"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
       </div>
     </header>
-    <main class="wrap">
-      <section id="home" class="hero">
-        <div class="bio">
-          <a href="#contact" class="status">
-            <i></i>
-            Available for opportunities
-          </a>
-          <h1>
-            <span><b>Md. Sujon</b></span>
-            <span>
-              <b>
-                Shikder<em>.</em>
-              </b>
-            </span>
-          </h1>
-          <p>
-            Accounting &amp; Information Systems student and CA Professional
-            Level candidate. I work in finance and build practical tools for
-            data analysis.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="sujon shikder cv.pdf" download>
-              Download CV
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-download"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 15V3" />
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <path d="m7 10 5 5 5-5" />
-              </svg>
-            </a>
-            <a class="btn" href="#contact">
-              Get in touch
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-up-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </a>
-          </div>
-        </div>
-        <figure class="scene">
-          <img
-            src="assets/dhaka.svg"
-            alt="Ink illustration of the National Parliament House reflected in the lake at sunset"
-            width="800"
-            height="600"
-          />
-          <figcaption>
-            <span>
+    <main>
+      <section class="wrap" id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">
               <svg
                 aria-hidden="true"
                 class="lucide lucide-map-pin"
@@ -206,159 +107,229 @@
                 />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              Dhaka, Bangladesh
-            </span>
-            <span>
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-clock"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              <time id="clock">UTC+6</time>
-            </span>
-          </figcaption>
-        </figure>
-      </section>
-      <section id="about" aria-label="About Sujon" class="grid snapshots">
-        <a class="box" href="#education">
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-graduation-cap"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+              Dhaka, Bangladesh · <time id="clock"></time> BST
+            </div>
+            <h1><span class="hero-line"><span>Md. Sujon</span></span><span class="hero-line"><span class="hero-gold">Shikder.</span></span></h1>
+            <p>
+              Accounting student and CA candidate building practical tools for
+              finance, audit and analytics.
+            </p>
+            <div class="row">
+              <a class="btn" href="#projects"
+                >Explore Work
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-arrow-right"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg></a
+              ><a class="btn navy" href="sujon shikder cv.pdf" download
+                >Download CV
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-download"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 15V3" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" /></svg
+              ></a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="assets/curzon-hall.webp"
+              alt="Pale yellow and graphite illustration inspired by Curzon Hall, University of Dhaka"
+              width="1448" height="1086"
             />
-            <path d="M22 10v6" />
-            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-          </svg>
-          <small>Education</small>
-          <strong>University of Dhaka</strong>
-          <span>BBA in Accounting · 3.63 / 4.00</span>
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-arrow-up-right"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M7 7h10v10" />
-            <path d="M7 17 17 7" />
-          </svg>
-        </a>
-        <a class="box" href="#education">
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-award"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
-            />
-            <circle cx="12" cy="8" r="6" />
-          </svg>
-          <small>Qualification</small>
-          <strong>CA Professional Level</strong>
-          <span>ICAB · Certificate Level completed</span>
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-arrow-up-right"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M7 7h10v10" />
-            <path d="M7 17 17 7" />
-          </svg>
-        </a>
-        <a class="box" href="#experience">
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-briefcase-business"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 12h.01" />
-            <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-            <path d="M22 13a18.15 18.15 0 0 1-20 0" />
-            <rect width="20" height="14" x="2" y="6" rx="2" />
-          </svg>
-          <small>Currently at</small>
-          <strong>Brain Station 23 PLC</strong>
-          <span>Accounts &amp; Finance Intern</span>
-          <svg
-            aria-hidden="true"
-            class="lucide lucide-arrow-up-right"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M7 7h10v10" />
-            <path d="M7 17 17 7" />
-          </svg>
-        </a>
+            <figcaption>
+              <div>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-clock"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <span>Dhaka, Bangladesh<br /><time></time> BST</span>
+              </div>
+              <div hidden>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-graduation-cap"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                  />
+                  <path d="M22 10v6" />
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                </svg>
+                <span>University of Dhaka<br />BBA 3.63 / 4.00</span>
+              </div>
+              <div hidden>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-landmark"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10 18v-7" />
+                  <path
+                    d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"
+                  />
+                  <path d="M14 18v-7" />
+                  <path d="M18 18v-7" />
+                  <path d="M3 22h18" />
+                  <path d="M6 18v-7" />
+                </svg>
+                <span>ICAB<br />CA Professional Level</span>
+              </div>
+              <div hidden>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-briefcase-business"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 12h.01" />
+                  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+                  <rect width="20" height="14" x="2" y="6" rx="2" />
+                </svg>
+                <span>Brain Station 23 PLC<br />Accounts &amp; Finance</span>
+              </div>
+              <button id="pause" aria-label="Pause automatic motion"></button>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="marquee"><div id="ribbon"></div></div>
       </section>
-      <section id="projects">
-        <div class="heading">
-          <h2>Selected projects</h2>
-          <div class="actions">
-            <span id="count" aria-live="polite"></span>
-            <button class="btn previous" aria-label="Previous project">
-              <svg
+      <section class="wrap" id="projects" aria-label="Projects">
+        <h2 class="steps">
+          <span>Accounting</span><span>Built with</span><span>Analytics,</span
+          ><span>Tax &amp; systems.</span>
+        </h2>
+        <div id="projectTabs" class="tabs"></div>
+        <div id="cards"></div>
+      </section>
+      <section id="dhaka">
+        <div class="dhaka-stage"><div class="wrap">
+          <div class="hub-intro">
+            <h2 class="steps">
+              <span>Based in Dhaka.</span><span>Working</span><span>Across</span
+              ><span>Finance &amp; code.</span>
+            </h2>
+            <p>Hover a hub to explore my academic &amp; corporate footprint.</p>
+            <div id="hubs"></div>
+          </div>
+          <div class="map">
+            <img
+              alt="Bangladesh with Dhaka marked"
+              src="assets/bangladesh.svg"
+            /><button id="pin" aria-label="Explore the next Dhaka hub"></button>
+            <div id="place" aria-live="polite"></div>
+          </div>
+          <div id="mapDock" class="map-dock" aria-label="Dhaka hubs" role="group" hidden></div>
+          <div class="meta"><span>BD / 01</span>DHAKA OVERVIEW</div>
+        </div></div>
+      </section>
+      <section class="wrap split" id="profile">
+        <aside>
+          <h2 class="steps">
+            <span>Foundation</span><span>You can</span><span>Count on.</span>
+          </h2>
+          <p>
+            I’m studying accounting at the University of Dhaka and working
+            toward chartered accountancy.
+          </p>
+          <nav id="index" aria-label="Profile chapters">
+            <a href="#numbers">01　 Numbers &amp; Profile</a
+            ><a href="#experience">02　 Experience &amp; Roles</a
+            ><a href="#skills">03　 Core Skills &amp; Leadership</a>
+          </nav>
+          <div class="progress"><i></i></div>
+        </aside>
+        <div class="bands">
+          <section id="numbers">
+            <h2>Numbers &amp; profile</h2>
+            <div class="grid" id="metrics"></div>
+          </section>
+          <section id="experience">
+            <h2>Experience &amp; roles</h2>
+            <div class="tabs" id="career">
+              <button>Experience</button
+              ><button id="education">Education</button>
+            </div>
+            <div class="grid" id="roles"></div>
+          </section>
+          <section id="skills">
+            <h2>Core skills</h2>
+            <div class="grid" id="tools"></div>
+            <div id="leadership">
+              <h2>Leadership &amp; recognition</h2>
+              <div class="grid" id="honors"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="wrap" id="contact">
+        <div>
+          <h2>Let’s talk<br /><span>finance &amp; systems.</span></h2>
+          <p>I’m open to opportunities in accounting, audit and analytics.</p>
+          <div class="row">
+            <a href="mailto:sujonshikder736@gmail.com"
+              ><svg
                 aria-hidden="true"
-                class="lucide lucide-arrow-left"
+                class="lucide lucide-mail"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -369,14 +340,14 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="m12 19-7-7 7-7" />
-                <path d="M19 12H5" />
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
               </svg>
-            </button>
-            <button class="btn next" aria-label="Next project">
+              sujonshikder736@gmail.com</a
+            ><button id="copy" aria-label="Copy email" title="Copy email">
               <svg
                 aria-hidden="true"
-                class="lucide lucide-arrow-right"
+                class="lucide lucide-copy"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -387,103 +358,15 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path
+                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
               </svg>
             </button>
           </div>
-        </div>
-        <div
-          class="viewport"
-          tabindex="0"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Project showcase"
-        >
-          <div class="track"></div>
-        </div>
-        <div class="dots" aria-label="Choose a slide"></div>
-        <div class="tabs" id="projectTabs"></div>
-        <div class="grid" id="cards"></div>
-      </section>
-      <section id="experience">
-        <h2>Experience &amp; education</h2>
-        <div class="tabs" id="career">
-          <button>Experience</button>
-          <button id="education">Education</button>
-        </div>
-        <div class="timeline"></div>
-      </section>
-      <section id="skills">
-        <h2>Skills &amp; tools</h2>
-        <div class="tabs" id="skillTabs"></div>
-        <div class="grid" id="tools"></div>
-      </section>
-      <section id="leadership">
-        <h2>Leadership &amp; recognition</h2>
-        <div class="grid" id="honors"></div>
-      </section>
-      <section id="contact" class="box">
-        <small>Contact</small>
-        <h2>Get in touch</h2>
-        <p>
-          Open to opportunities in accounting, audit and analytics. Email me
-          directly or connect on LinkedIn.
-        </p>
-        <div class="actions">
-          <a class="email" href="mailto:sujonshikder736@gmail.com">
-            sujonshikder736@gmail.com
-          </a>
-          <button id="copy" class="btn">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-copy"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-              <path
-                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-              />
-            </svg>
-            Copy email
-          </button>
-        </div>
-        <div class="actions">
-          <a
-            id="linkedin"
-            href="https://www.linkedin.com/in/sujon-shikder-accounting"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-arrow-up-right"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </a>
-          <a href="tel:01345502209">
-            01345502209
-            <svg
+          <a href="tel:01345502209"
+            ><svg
               aria-hidden="true"
               class="lucide lucide-phone"
               xmlns="http://www.w3.org/2000/svg"
@@ -500,62 +383,118 @@
                 d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
               />
             </svg>
-          </a>
-          <a href="sujon shikder cv.pdf" download>
-            CV
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-download"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 15V3" />
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <path d="m7 10 5 5 5-5" />
-            </svg>
-          </a>
-          <a
-            href="https://sujon.website/pdf/"
-            target="_blank"
-            rel="noopener noreferrer"
+            01345502209</a
           >
-            PDF Suite
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-arrow-up-right"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </a>
+          <div class="row">
+            <a
+              id="linkedin"
+              href="https://www.linkedin.com/in/sujon-shikder-accounting"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            ><a
+              id="pdf"
+              href="https://sujon.website/pdf/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >PDF Suite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            ><a href="sujon shikder cv.pdf" download>Download CV ↓</a>
+          </div>
         </div>
+        <form>
+          <label
+            >Full name<input
+              name="fullName"
+              required
+              autocomplete="name"
+              maxlength="100" /></label
+          ><label
+            >Email<input
+              type="email"
+              name="email"
+              required
+              autocomplete="email" /></label
+          ><label>Topic<input name="topic" required maxlength="120" /></label
+          ><label
+            >Message<textarea
+              name="message"
+              required
+              rows="3"
+              maxlength="1500"
+            ></textarea>
+          </label>
+          <div class="row">
+            <button class="btn navy">Open email app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></button
+            ><button type="button" id="copyMessage">
+              Copy message
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-copy"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path
+                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
+              </svg>
+            </button>
+          </div>
+        </form>
       </section>
     </main>
-    <footer class="wrap">
-      ©
-      <span id="year"></span>
-      Md. Sujon Shikder
-      <a href="#home">
-        Back to top
+    <footer>
+      <div class="wrap">
+        <div class="meta">
+          <span>© <span id="year"></span> Md. Sujon Shikder</span
+          ><span>Dhaka, Bangladesh</span><a href="#home">Back to top ↑</a>
+        </div>
+        <div class="columns">
+          <div>
+            <h3>Navigation</h3>
+            <a href="#projects">Projects</a><a href="#profile">Profile</a
+            ><a href="#skills">Skills</a><a href="#leadership">Leadership</a>
+          </div>
+          <div>
+            <h3>Credentials</h3>
+            <a href="#experience">Experience</a
+            ><a href="#education">Education</a
+            ><a href="sujon shikder cv.pdf" download>Download CV ↓</a
+            ><a
+              href="https://sujon.website/pdf/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >PDF Suite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            >
+          </div>
+          <div>
+            <h3>Connect</h3>
+            <a href="#contact">Contact</a
+            ><a href="mailto:sujonshikder736@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            ><a href="tel:01345502209">Call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            ><a
+              href="https://www.linkedin.com/in/sujon-shikder-accounting"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a
+            >
+          </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">SUJON.</div>
+      </div>
+    </footer>
+    <div class="dial">
+      <button aria-expanded="false" aria-label="Quick actions">
         <svg
           aria-hidden="true"
-          class="lucide lucide-arrow-up"
+          class="lucide lucide-message-circle"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
           height="24"
@@ -566,13 +505,56 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path d="m5 12 7-7 7 7" />
-          <path d="M12 19V5" />
+          <path
+            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+          />
         </svg>
-      </a>
-    </footer>
+      </button>
+      <div inert>
+        <a href="tel:01345502209" aria-label="Call"
+          ><svg
+            aria-hidden="true"
+            class="lucide lucide-phone"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+            /></svg></a
+        ><a href="mailto:sujonshikder736@gmail.com" aria-label="Email"
+          ><svg
+            aria-hidden="true"
+            class="lucide lucide-mail"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" /></svg></a
+        ><a
+          href="https://www.linkedin.com/in/sujon-shikder-accounting"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          >in</a
+        >
+      </div>
+    </div>
     <dialog id="sheet" aria-labelledby="sheetTitle">
-      <button class="btn close" aria-label="Close">
+      <button class="close" aria-label="Close">
         <svg
           aria-hidden="true"
           class="lucide lucide-x"
@@ -593,7 +575,7 @@
       <div id="detail"></div>
     </dialog>
     <dialog id="palette" aria-label="Command palette">
-      <button class="btn close" aria-label="Close search">
+      <button class="close" aria-label="Close">
         <svg
           aria-hidden="true"
           class="lucide lucide-x"
@@ -609,14 +591,11 @@
         >
           <path d="M18 6 6 18" />
           <path d="m6 6 12 12" />
-        </svg>
-      </button>
-      <input
-        type="search"
+        </svg></button
+      ><input
         id="query"
-        placeholder="Search sections, projects and actions…"
+        placeholder="Search sections, projects and actions"
         aria-label="Search commands"
-        autocomplete="off"
       />
       <div id="results"></div>
     </dialog>
