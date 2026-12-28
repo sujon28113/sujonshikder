@@ -29,12 +29,27 @@
       name="twitter:image"
       content="https://sujon.website/assets/share.png"
     />
-    <link rel="icon" href="assets/mark.svg" />
+    <link rel="icon" href="assets/mark.svg?v=66b2593" />
     <link rel="preload" as="font" href="assets/inter.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=66b2593" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="app.js?v=studio-1"></script>
   </head>
   <body>
+    <div id="loading" role="status" aria-label="Loading site">
+      <div class="loading-inner">
+        <div class="loading-brand">
+          <div class="loading-mark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /></svg>
+          </div>
+          <h2 class="loading-wordmark">Md. Sujon Shikder</h2>
+        </div>
+        <p class="loading-tag">Loading...</p>
+        <div class="loading-bar-container">
+          <div class="loading-bar-progress"></div>
+        </div>
+      </div>
+    </div>
     <a class="skip" href="#home">Skip to content</a>
     <header>
       <a class="logo" href="#home" aria-label="Sujon home">Sujon</a>
@@ -274,7 +289,7 @@
           <div class="map">
             <img
               alt="Bangladesh with Dhaka marked"
-              src="assets/bangladesh.svg"
+              src="assets/bangladesh.svg?v=66b2593"
             /><button id="pin" aria-label="Explore the next Dhaka hub"></button>
             <div id="place" aria-live="polite"></div>
           </div>

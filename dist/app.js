@@ -1,8 +1,9 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s));
 const root = document.documentElement,
+  osMotion = matchMedia("(prefers-reduced-motion: reduce)"),
   reduce = () =>
-    matchMedia("(prefers-reduced-motion:reduce)").matches ||
+    osMotion.matches ||
     root.classList.contains("reduced");
 const two = (n) => String(n).padStart(2, "0");
 const localTime = new Intl.DateTimeFormat("en-US", {
@@ -322,15 +323,22 @@ setInterval(() => {
   statusIndex = (statusIndex + 1) % statuses.length;
   statuses[statusIndex].hidden = false;
 }, 3500);
+function syncMotionControl() {
+  const pause = $("#pause");
+  pause.classList.toggle("paused", reduce());
+  pause.disabled = osMotion.matches;
+  pause.setAttribute("aria-label", osMotion.matches
+    ? "Automatic motion disabled by system preference"
+    : reduce() ? "Resume automatic motion" : "Pause automatic motion");
+}
 function toggleMotion() {
+  if (osMotion.matches) return;
   root.classList.toggle("reduced");
-  $("#pause").classList.toggle("paused", reduce());
-  $("#pause").ariaLabel = reduce()
-    ? "Resume automatic motion"
-    : "Pause automatic motion";
+  syncMotionControl();
   update();
 }
 $("#pause").onclick = toggleMotion;
+syncMotionControl();
 const specs = [
   [
     "Grameenphone Ltd.",
@@ -562,7 +570,7 @@ $("#honors").innerHTML = honors
       `<article class="glass"><small>${orgs[i]}</small><h3>${i >= 3 ? "Co-organizer · " : ""}${title}</h3><p>${i === 0 ? org + ". " : ""}${desc}</p></article>`,
   )
   .join("");
-all(".steps,.glass,.bands section > h2,#leadership > h2,#contact > *,footer .columns,footer .wordmark").forEach((e) => observer.observe(e));
+all(".steps,.glass,.bands section > h2,#leadership > h2,#contact,#contact > *,.map,footer .columns,footer .wordmark").forEach((e) => observer.observe(e));
 $("#profile").onpointermove = (e) => {
   const card = e.target.closest(".glass");
   if (!card || reduce()) return;
@@ -627,7 +635,10 @@ function schedule() {
 }
 addEventListener("scroll", schedule, { passive: true });
 addEventListener("resize", schedule);
-matchMedia("(prefers-reduced-motion: reduce)").onchange = schedule;
+osMotion.addEventListener("change", () => {
+  syncMotionControl();
+  schedule();
+});
 $("#projectTabs button").click();
 const email = "sujonshikder736@gmail.com";
 let timer;
@@ -806,3 +817,15 @@ addEventListener("keydown", (e) => {
     palette.open ? palette.close() : $("#search").click();
   }
 });
+
+// Loading screen — remove when content is ready.
+function hideLoading() {
+  const el = document.getElementById("loading");
+  if (el) el.classList.add("hidden");
+}
+if (document.readyState === "complete") {
+  hideLoading();
+} else {
+  addEventListener("load", hideLoading, { once: true });
+  setTimeout(hideLoading, 3000);
+}
