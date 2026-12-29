@@ -12,7 +12,7 @@
 body { background: radial-gradient(ellipse at 90% 10%, #fff5ce 0, transparent 36rem), var(--cream); }
 #home .hero { column-gap: clamp(20px, 3vw, 54px); }
 .hero h1 { font-size: clamp(46px, 7.6vw, 112px); letter-spacing: -.085em; }
-.hero h1 .hero-gold { box-shadow: inset 0 -.23em #f5d873; }
+.hero h1 .hero-gold { --heading-highlight: #f5d873; --heading-highlight-depth: .23em; }
 .hero .eyebrow {
   width: fit-content; max-width: 100%; flex-wrap: wrap;
   padding: 5px 10px; border: 1px solid var(--studio-edge); border-radius: 999px;

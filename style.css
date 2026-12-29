@@ -1355,7 +1355,7 @@ header { transition: box-shadow .4s, background-color .35s, border-color .35s; }
 .hero h1 { animation: none; }
 .hero h1 .hero-line { display: block; color: inherit; background: none; overflow: clip; padding: .07em .08em .08em 0; margin: -.07em -.08em -.08em 0; }
 .hero h1 .hero-line > span { display: inline-block; color: var(--ink); background: none; animation: hero-line-in 1.05s var(--ease) both; }
-.hero h1 .hero-line:nth-child(2) > span { color: transparent; background: linear-gradient(110deg,#2b303a 8%,#454841 61%,#62634e); background-clip: text; animation-delay: 150ms; }
+.hero h1 .hero-line:nth-child(2) > span { color: transparent; animation-delay: 150ms; }
 .hero .eyebrow { animation: rise .72s var(--ease) 50ms backwards; }
 .hero p { animation: rise .93s var(--ease) 280ms backwards; }
 .hero .row { animation: rise .95s var(--ease) 390ms backwards; }
@@ -1437,8 +1437,16 @@ header { transition: box-shadow .4s, background-color .35s, border-color .35s; }
 /* Pale-lemon surfaces and graphite type: the darker map remains a brief contrast beat. */
 .logo em { color: #cabc69; }
 .hero h1 .hero-line:nth-child(2) { width: fit-content; max-width:100%; }
-.hero h1 .hero-gold { box-shadow: inset 0 -.24em #fff1ad; }
-#contact h2 span { box-shadow: inset 0 -.24em #fff1ad; }
+.hero h1 .hero-line > .hero-gold,
+#contact h2 span {
+  background:
+    linear-gradient(110deg, #2b303a 8%, #454841 61%, #62634e),
+    linear-gradient(to bottom, transparent, var(--heading-highlight, #fff1ad) 68%)
+      left bottom / 100% var(--heading-highlight-depth, .24em) no-repeat;
+  background-clip: text, padding-box;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 #home .btn:not(.navy), #contact .btn:not(.navy) { border:1px solid #efe29c; }
 .navy, .navy:hover, .project:hover .navy { color:var(--ink); background:#fffef8; border:1px solid #e9e1b8; }
 .navy:hover, .project:hover .navy { background:#fff8d7; }
